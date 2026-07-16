@@ -1,0 +1,337 @@
+================================================================================
+SEARCH ENGINE AUTOCOMPLETE SYSTEM - 60 COMPREHENSIVE TEST CASES
+================================================================================
+
+This document contains 60 structural, functional, and edge-case test cases designed 
+to verify the correctness of the C++17 Trie-based Search Engine Autocomplete System.
+
+--------------------------------------------------------------------------------
+CATEGORY 1: KEYWORD INSERTION (TC-01 TO TC-10)
+--------------------------------------------------------------------------------
+
+TC-01: Insert standard lowercase word
+- Input: Choice 1 -> "apple"
+- Expected Output: [Success] Keyword "apple" inserted successfully.
+- Purpose: Verify basic insertion of a simple lowercase alphabetic keyword.
+
+TC-02: Insert standard uppercase word (Case Normalization)
+- Input: Choice 1 -> "GOOGLE"
+- Expected Output: [Success] Keyword "GOOGLE" inserted successfully. (Stored as "google")
+- Purpose: Verify that uppercase keywords are correctly normalized to lowercase.
+
+TC-03: Insert word with mixed case
+- Input: Choice 1 -> "CPlusPlus"
+- Expected Output: [Success] Keyword "CPlusPlus" inserted successfully. (Stored as "cplusplus")
+- Purpose: Verify mixed-case normalization.
+
+TC-04: Insert word with spaces (Space Removal)
+- Input: Choice 1 -> "stack overflow"
+- Expected Output: [Success] Keyword "stack overflow" inserted successfully. (Stored as "stackoverflow")
+- Purpose: Verify that spaces are correctly stripped and word is inserted as a single continuous string.
+
+TC-05: Insert duplicate word (Verification of block status)
+- Input: Choice 1 -> "apple" (previously inserted in TC-01)
+- Expected Output: [Duplicate Blocked] Keyword "apple" already exists (popularity count boosted).
+- Purpose: Verify handling of duplicate insertions (increments search count/popularity and reports it).
+
+TC-06: Insert word containing non-alphabetic characters (Special Characters)
+- Input: Choice 1 -> "rest-api!"
+- Expected Output: [Success] Keyword "rest-api!" inserted successfully. (Stored as "restapi")
+- Purpose: Verify that special characters and punctuation are stripped out during sanitization.
+
+TC-07: Insert word containing digits
+- Input: Choice 1 -> "c++17"
+- Expected Output: [Success] Keyword "c++17" inserted successfully. (Stored as "c")
+- Purpose: Verify that numeric digits are stripped out, inserting only the letters.
+
+TC-08: Insert empty string
+- Input: Choice 1 -> "" (Press Enter directly)
+- Expected Output: [Error] Keyword cannot be empty.
+- Purpose: Verify validation preventing empty keywords from being added.
+
+TC-09: Insert string containing ONLY spaces
+- Input: Choice 1 -> "    "
+- Expected Output: [Error] Keyword cannot be empty. (After sanitization, it becomes empty)
+- Purpose: Verify validation after stripping spaces.
+
+TC-10: Insert single-letter word
+- Input: Choice 1 -> "a"
+- Expected Output: [Success] Keyword "a" inserted successfully.
+- Purpose: Verify boundary limit of inserting a minimum length string (1 char).
+
+--------------------------------------------------------------------------------
+CATEGORY 2: EXACT SEARCH (TC-11 TO TC-20)
+--------------------------------------------------------------------------------
+
+TC-11: Search for existing lowercase word
+- Input: Choice 2 -> "apple"
+- Expected Output: [Found] "apple" exists in the search index (Search popularity incremented).
+- Purpose: Verify basic search lookup for a valid word.
+
+TC-12: Search for existing word with uppercase input
+- Input: Choice 2 -> "APPLE"
+- Expected Output: [Found] "APPLE" exists in the search index.
+- Purpose: Verify search is case-insensitive (normalizes input to lowercase).
+
+TC-13: Search for non-existent word
+- Input: Choice 2 -> "banana"
+- Expected Output: [Not Found] "banana" was not found in the search index.
+- Purpose: Verify search returns false for a keyword that was never inserted.
+
+TC-14: Search for a prefix that is not a word
+- Input: Choice 2 -> "ap" (where "apple" is in Trie, but "ap" is not)
+- Expected Output: [Not Found] "ap" was not found in the search index.
+- Purpose: Verify search does not incorrectly identify prefixes as full words.
+
+TC-15: Search for word after deleting it
+- Input: Choice 2 -> "apple" (after running TC-21)
+- Expected Output: [Not Found] "apple" was not found in the search index.
+- Purpose: Verify search correctly reflects deletions.
+
+TC-16: Search for word containing special chars (normalized search)
+- Input: Choice 2 -> "rest_api" (when "restapi" is stored)
+- Expected Output: [Found] "rest_api" exists in the search index.
+- Purpose: Verify that search term normalization allows finding matches with punctuation.
+
+TC-17: Search for empty string
+- Input: Choice 2 -> ""
+- Expected Output: [Error] Search keyword cannot be empty.
+- Purpose: Verify input validation for search.
+
+TC-18: Search for single letter that is a word
+- Input: Choice 2 -> "a" (inserted in TC-10)
+- Expected Output: [Found] "a" exists in the search index.
+- Purpose: Verify lookup of single character words.
+
+TC-19: Search popularity count increment
+- Input: Choice 2 -> "google" multiple times
+- Expected Output: Successive queries increase popularity count (visible in Choice 5/9).
+- Purpose: Verify search activity boosts keyword ranking.
+
+TC-20: Search for a word that is a sub-word of another
+- Input: Choice 2 -> "stack" (when "stackoverflow" is in Trie)
+- Expected Output: [Not Found] "stack" was not found in the search index (unless "stack" was also inserted).
+- Purpose: Verify that sub-words are not falsely reported as found unless explicitly inserted.
+
+--------------------------------------------------------------------------------
+CATEGORY 3: KEYWORD DELETION (TC-21 TO TC-30)
+--------------------------------------------------------------------------------
+
+TC-21: Delete a leaf word with no other branches
+- Input: Choice 3 -> "restapi"
+- Expected Output: [Success] "restapi" deleted from search index.
+- Purpose: Verify that nodes corresponding to a unique word are deleted and memory freed.
+
+TC-22: Delete a word that is a prefix of another word
+- Input: Choice 3 -> "net" (when "networking" is also stored)
+- Expected Output: [Success] "net" deleted from search index.
+- Purpose: Verify that "net" is unmarked as endOfWord, but nodes 'n'-'e'-'t' are preserved since "networking" needs them.
+
+TC-23: Delete a word that shares a prefix with another word
+- Input: Choice 3 -> "apple" (when "apricot" is also stored)
+- Expected Output: [Success] "apple" deleted from search index.
+- Purpose: Verify that 'p'-'l'-'e' nodes are deleted, but 'a'-'p' are preserved for "apricot".
+
+TC-24: Delete a non-existent word
+- Input: Choice 3 -> "orange"
+- Expected Output: [Error] "orange" does not exist in the search index.
+- Purpose: Verify delete operation reports error when trying to delete non-existent items.
+
+TC-25: Delete empty string
+- Input: Choice 3 -> ""
+- Expected Output: [Error] Keyword cannot be empty.
+- Purpose: Verify validation prevents empty input processing.
+
+TC-26: Delete and check total count
+- Input: Choice 3 -> "google" -> Choice 7 (Count)
+- Expected Output: Word deleted successfully, count decreases by exactly 1.
+- Purpose: Verify state consistency.
+
+TC-27: Delete a word that was inserted multiple times
+- Input: Choice 3 -> "apple"
+- Expected Output: [Success] "apple" deleted from search index.
+- Purpose: Verify that deletion removes the word completely, regardless of search count.
+
+TC-28: Delete a single character word
+- Input: Choice 3 -> "a"
+- Expected Output: [Success] "a" deleted from search index.
+- Purpose: Verify boundary deletion.
+
+TC-29: Delete root children
+- Input: Choice 3 -> delete all keywords starting with 'z'
+- Expected Output: Corresponding pointer in root's children array becomes nullptr.
+- Purpose: Verify root node children cleanup.
+
+TC-30: Re-insert after deletion
+- Input: Choice 3 -> delete "apple", Choice 1 -> insert "apple"
+- Expected Output: Word is successfully inserted again with initial search count.
+- Purpose: Verify that deleted nodes can be recreated cleanly.
+
+--------------------------------------------------------------------------------
+CATEGORY 4: PREFIX SEARCH (TC-31 TO TC-40)
+--------------------------------------------------------------------------------
+
+TC-31: Prefix search with existing prefix (multiple results)
+- Input: Choice 4 -> "comput" (keywords: computer, compiler, computational)
+- Expected Output: Matches displayed in alphabetical order: compiler, computational, computer.
+- Purpose: Verify basic prefix matching and output listing.
+
+TC-32: Prefix search with existing prefix (single result)
+- Input: Choice 4 -> "crypt" (keyword: cryptography)
+- Expected Output: - cryptography
+- Purpose: Verify prefix matching returns single element if only one matches.
+
+TC-33: Prefix search with non-existent prefix
+- Input: Choice 4 -> "xyz"
+- Expected Output: [No Results] No keywords start with "xyz".
+- Purpose: Verify handling of prefixes that do not match anything.
+
+TC-34: Prefix search using empty prefix
+- Input: Choice 4 -> ""
+- Expected Output: Displays all keywords currently in the Trie.
+- Purpose: Verify that an empty prefix acts as a wildcard, returning the entire dictionary.
+
+TC-35: Prefix search with casing variations
+- Input: Choice 4 -> "COMP"
+- Expected Output: Displays matches starting with "comp" (compiler, computer, etc.).
+- Purpose: Verify prefix search is case-insensitive.
+
+TC-36: Prefix search matching exact full word
+- Input: Choice 4 -> "computer" (exact match)
+- Expected Output: - computer
+- Purpose: Verify prefix search matches the prefix even if it is a complete word.
+
+TC-37: Prefix search with characters and spaces
+- Input: Choice 4 -> "data structure"
+- Expected Output: Displays matches starting with "datastructure".
+- Purpose: Verify that spaces in prefix are sanitized.
+
+TC-38: Prefix search when Trie is empty
+- Input: Choice 4 -> "a" (after clearing all words)
+- Expected Output: [No Results] No keywords start with "a".
+- Purpose: Verify prefix search doesn't crash when Trie is empty.
+
+TC-39: Prefix search matching long strings
+- Input: Choice 4 -> "dynamicprogramming"
+- Expected Output: - dynamicprogramming
+- Purpose: Verify deep traversal of prefix matches.
+
+TC-40: Prefix search with single character prefix
+- Input: Choice 4 -> "c"
+- Expected Output: Lists all keywords starting with 'c'.
+- Purpose: Verify wide branches of DFS traversal.
+
+--------------------------------------------------------------------------------
+CATEGORY 5: AUTOCOMPLETE & FILE I/O (TC-41 TO TC-50)
+--------------------------------------------------------------------------------
+
+TC-41: Autocomplete suggestions with popularity sorting (Search Count)
+- Input: Choice 5 -> "comp" (when "computer" searchCount=5, "compiler" searchCount=2)
+- Expected Output: 
+    Keyword                  Search Popularity
+    computer                 5
+    compiler                 2
+- Purpose: Verify autocomplete suggests completions ordered by popularity (descending).
+
+TC-42: Autocomplete suggestions with alphabetical secondary sort
+- Input: Choice 5 -> "comp" (when "computer" searchCount=2, "compiler" searchCount=2)
+- Expected Output: 
+    Keyword                  Search Popularity
+    compiler                 2
+    computer                 2
+- Purpose: Verify that keywords with equal search count are sorted alphabetically.
+
+TC-43: Autocomplete with non-matching prefix
+- Input: Choice 5 -> "z"
+- Expected Output: [No Suggestions] No autocomplete matches found for "z".
+- Purpose: Verify correct response for prefixes with no matches.
+
+TC-44: Autocomplete with empty input
+- Input: Choice 5 -> ""
+- Expected Output: Displays all keywords in the system ranked by search popularity.
+- Purpose: Verify that empty autocomplete query acts as a global popular-search display.
+
+TC-45: Load keywords from non-existent file
+- Input: Choice 11 -> "data/ghost_keywords.txt"
+- Expected Output: [Error] Could not open file: data/ghost_keywords.txt
+- Purpose: Verify error handling for invalid file paths.
+
+TC-46: Load keywords from valid default file
+- Input: Choice 11 -> "data/keywords.txt" (or press Enter)
+- Expected Output: [Success] Loaded 60 keywords from: data/keywords.txt
+- Purpose: Verify that file input reads keywords and populates Trie correctly.
+
+TC-47: Save keywords to a custom file
+- Input: Choice 12 -> "data/saved_keywords.txt"
+- Expected Output: [Success] Keywords saved successfully into: data/saved_keywords.txt
+- Purpose: Verify that saving current Trie contents works and writes to the correct location.
+
+TC-48: Save keywords when Trie is empty
+- Input: Choice 12 -> "data/empty_saved.txt" (after deleting all keywords)
+- Expected Output: [Success] Keywords saved successfully into: data/empty_saved.txt (File will be blank)
+- Purpose: Verify that saving works on an empty Trie without errors.
+
+TC-49: Load from a file containing blank lines and spaces
+- Input: Choice 11 -> a custom file with spaces and newlines
+- Expected Output: Ignores blank lines, sanitizes spaced words, and inserts only valid alphabetic keywords.
+- Purpose: Verify robust parsing of malformed input files.
+
+TC-50: Count keywords after massive operations
+- Input: Choice 7 -> returns total count of active words in Trie
+- Expected Output: The number perfectly matches: Initial loaded words + insertions - deletions.
+- Purpose: Verify internal counters maintain mathematical integrity through intensive CRUD cycles.
+
+--------------------------------------------------------------------------------
+CATEGORY 6: ADVANCED SYSTEMS - HISTORY, TIMING & UI (TC-51 TO TC-60)
+--------------------------------------------------------------------------------
+
+TC-51: Duplicate keyword insertion blocked
+- Input: Choice 1 -> "cplusplus" (already exists in default lexicon)
+- Expected Output: [Duplicate Blocked] Keyword "cplusplus" already exists (popularity count boosted).
+- Purpose: Verify explicit prevention of redundant nodes, informing users of key updates instead.
+
+TC-52: View Search History log after successful searches
+- Input: Choice 2 -> "google", Choice 2 -> "algorithm", Choice 8 -> View Search History
+- Expected Output: List showing search queries in chronological order: 1. google, 2. algorithm.
+- Purpose: Verify search logging database works correctly.
+
+TC-53: View Most Frequently Searched Keywords
+- Input: Choice 9 -> Limit 5 (after searches have been performed)
+- Expected Output: Sorted list displaying the top 5 most frequently searched terms.
+- Purpose: Verify frequency analytics rankings display correctly.
+
+TC-54: Clear Search History only (without resetting popularity counts)
+- Input: Choice 10 -> Clear History -> reset popularity "n" -> Choice 8 (History)
+- Expected Output: Search history cleared, but Choice 9 still displays search popularity stats.
+- Purpose: Verify database separation between chronological log and cumulative popularity.
+
+TC-55: Clear Search History and reset popularity metrics
+- Input: Choice 10 -> Clear History -> reset popularity "y" -> Choice 9 (Most Frequent)
+- Expected Output: Search history cleared, and all keyword search frequencies reset to 1.
+- Purpose: Verify system-wide resetting of popularity analytics.
+
+TC-56: Input validation on menu choices (bad inputs)
+- Input: Choice -> "abc" (non-numeric text)
+- Expected Output: [Error] Invalid choice! Please enter a number.
+- Purpose: Verify stream error clearing preventing loop hangs.
+
+TC-57: Input validation on menu choices (out of bounds)
+- Input: Choice -> 15
+- Expected Output: [Error] Invalid menu choice. Please select 1-13.
+- Purpose: Verify boundary checks on menu input choices.
+
+TC-58: Time analysis logging visibility
+- Input: Perform option 1, 2, 3, 4, or 5
+- Expected Output: Displays execution benchmarks: "Operation completed in X.XX microseconds."
+- Purpose: Verify chrono execution timers are operating and presenting values on screen.
+
+TC-59: ANSI color terminal support
+- Input: Startup CLI program in terminal supporting virtual terminal sequences
+- Expected Output: Visual display colored using cyan borders, green successes, and red errors.
+- Purpose: Verify ANSI escape codes are applied and rendered.
+
+TC-60: File reload preserves search popularity counts on reload
+- Input: Choice 12 (Save), Choice 10 (Clear All), Choice 11 (Load)
+- Expected Output: Reloaded words reset to initial base popularity of 1 since file formats are flat text.
+- Purpose: Verify import normalization of popularity settings on raw text reload.
+================================================================================

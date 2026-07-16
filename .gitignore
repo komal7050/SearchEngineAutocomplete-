@@ -1,0 +1,32 @@
+# Build directories and binaries
+build/
+bin/
+obj/
+*.exe
+*.o
+*.obj
+*.out
+*.log
+
+# CMake cache and generated files
+CMakeCache.txt
+CMakeFiles/
+CMakeSettings.json
+cmake_install.cmake
+Makefile.cmake
+install/
+
+# Development environments and IDEs
+.vscode/
+.vs/
+.idea/
+*.suo
+*.user
+*.userossc
+*.sln
+*.vcxproj
+*.filters
+
+# Output folder content (but keep folder via gitkeep)
+output/*
+!output/.gitkeep

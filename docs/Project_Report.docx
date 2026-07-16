@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Search Engine Autocomplete System - Project Report</title>
+<style>
+  body {
+    font-family: 'Calibri', 'Arial', sans-serif;
+    line-height: 1.6;
+    color: #333333;
+    margin: 1.0in;
+  }
+  h1, h2, h3, h4 {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    color: #1A365D;
+  }
+  h1 {
+    font-size: 26pt;
+    text-align: center;
+    margin-top: 80px;
+    margin-bottom: 20px;
+  }
+  h2 {
+    font-size: 18pt;
+    border-bottom: 2px solid #2B6CB0;
+    padding-bottom: 5px;
+    margin-top: 50px;
+    page-break-before: always;
+  }
+  h3 {
+    font-size: 14pt;
+    margin-top: 30px;
+    color: #2C5282;
+  }
+  h4 {
+    font-size: 12pt;
+    margin-top: 20px;
+    color: #4A5568;
+  }
+  .page-break {
+    page-break-before: always;
+  }
+  .cover-page {
+    text-align: center;
+    margin-top: 50px;
+    height: 100vh;
+  }
+  .cover-title {
+    font-size: 32pt;
+    font-weight: bold;
+    color: #1A365D;
+    margin-top: 100px;
+    margin-bottom: 20px;
+    line-height: 1.2;
+  }
+  .cover-subtitle {
+    font-size: 18pt;
+    font-style: italic;
+    color: #4A5568;
+    margin-bottom: 80px;
+  }
+  .cover-institution {
+    font-size: 16pt;
+    font-weight: bold;
+    margin-top: 150px;
+    color: #2B6CB0;
+  }
+  .cover-details {
+    font-size: 12pt;
+    margin-top: 80px;
+    line-height: 1.8;
+  }
+  .certificate-box {
+    border: 3px double #2B6CB0;
+    padding: 40px;
+    margin-top: 50px;
+    background-color: #F7FAFC;
+  }
+  .signature-table {
+    width: 100%;
+    margin-top: 100px;
+    border: none;
+  }
+  .signature-table td {
+    border: none;
+    text-align: center;
+    width: 50%;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    margin-bottom: 20px;
+  }
+  th, td {
+    border: 1px solid #CBD5E0;
+    padding: 10px 12px;
+    text-align: left;
+    font-size: 11pt;
+  }
+  th {
+    background-color: #EDF2F7;
+    color: #1A365D;
+    font-weight: bold;
+  }
+  pre {
+    background-color: #F7FAFC;
+    border-left: 4px solid #4299E1;
+    padding: 12px;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 10pt;
+    overflow-x: auto;
+    margin: 15px 0;
+  }
+  .diagram {
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 10pt;
+    background-color: #EDF2F7;
+    border: 1px solid #CBD5E0;
+    padding: 15px;
+    margin: 20px 0;
+    white-space: pre;
+    line-height: 1.2;
+    overflow-x: auto;
+  }
+  .toc-list {
+    list-style-type: none;
+    padding-left: 0;
+    line-height: 2.0;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+  }
+  .toc-name {
+    font-weight: bold;
+  }
+  .toc-dots {
+    flex-grow: 1;
+    border-bottom: 1px dotted #CBD5E0;
+    margin: 0 10px;
+    position: relative;
+    top: -5px;
+  }
+  p {
+    text-align: justify;
+    margin-bottom: 15px;
+    text-indent: 0.5in;
+  }
+  .no-indent {
+    text-indent: 0;
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER PAGE -->
+<div class="cover-page">
+  <div class="cover-title">DESIGN AND IMPLEMENTATION OF A SEARCH ENGINE AUTOCOMPLETE SYSTEM</div>
+  <div class="cover-subtitle">Utilizing Trie (Prefix Tree) Data Structure in C++17</div>
+  
+  <div class="cover-details">
+    <strong>A Project Report Submitted In Partial Fulfillment of the Requirements for the Degree of</strong><br>
+    <span style="font-size: 14pt; color: #2B6CB0; font-weight: bold;">Bachelor of Technology in Computer Science & Engineering</span>
+  </div>
+
+  <div class="cover-details" style="margin-top: 50px;">
+    <strong>Submitted By:</strong><br>
+    <span style="font-size: 13pt; font-weight: bold;">[Candidate Name]</span><br>
+    Roll Number: [Candidate Roll Number]<br>
+    Academic Session: 2025 - 2026
+  </div>
+
+  <div class="cover-institution">
+    DEPARTMENT OF COMPUTER SCIENCE & ENGINEERING<br>
+    [UNIVERSITY / INSTITUTE NAME]
+  </div>
+</div>
+
+<div class="page-break"></div>
+
+<!-- CERTIFICATE -->
+<h2>CERTIFICATE</h2>
+<div class="certificate-box">
+  <p class="no-indent" style="text-align: center; font-size: 14pt; font-weight: bold; color: #1A365D;">DEPARTMENT OF COMPUTER SCIENCE & ENGINEERING</p>
+  <p class="no-indent" style="text-align: center; font-size: 12pt; font-style: italic; margin-bottom: 30px;">[University / Institute Name]</p>
+  
+  <p>This is to certify that the project report entitled <strong>"Search Engine Autocomplete System Using Trie Data Structure"</strong> submitted by <strong>[Candidate Name]</strong> (Roll No: [Candidate Roll Number]) in partial fulfillment of the requirements for the award of the degree of Bachelor of Technology in Computer Science & Engineering, is a record of bonafide work carried out by them under my supervision and guidance.</p>
+  
+  <p>To the best of my knowledge, the matter embodied in this project report has not been submitted to any other University or Institute for the award of any degree or diploma.</p>
+  
+  <table class="signature-table">
+    <tr>
+      <td>
+        <br><br><br>
+        __________________________<br>
+        <strong>[Project Guide Name]</strong><br>
+        Assistant Professor / Project Supervisor<br>
+        Dept. of Computer Science & Engineering
+      </td>
+      <td>
+        <br><br><br>
+        __________________________<br>
+        <strong>[Head of Department Name]</strong><br>
+        Professor & Head of Department<br>
+        Dept. of Computer Science & Engineering
+      </td>
+    </tr>
+  </table>
+</div>
+
+<div class="page-break"></div>
+
+<!-- ACKNOWLEDGEMENT -->
+<h2>ACKNOWLEDGEMENT</h2>
+<p>I would like to express my deepest gratitude to my project supervisor, <strong>[Project Guide Name]</strong>, for their invaluable guidance, constant encouragement, and insightful feedback throughout the course of this project. Their academic rigor and technical expertise significantly helped in shaping the implementation and design of this Search Engine Autocomplete System.</p>
+
+<p>I am also highly thankful to <strong>[Head of Department Name]</strong>, Professor and Head of the Department of Computer Science & Engineering, for providing the necessary resources, infrastructure, and an encouraging environment that made this work possible.</p>
+
+<p>Lastly, I express my sincere appreciation to my family and friends for their endless support, patience, and motivation, which helped me stay focused and complete this project successfully. The learnings gathered during this project will undoubtedly serve as a cornerstone in my future academic and professional endeavors.</p>
+
+<div class="page-break"></div>
+
+<!-- ABSTRACT -->
+<h2>ABSTRACT</h2>
+<p>Autocomplete is an indispensable feature of modern web search engines, cloud applications, and operating systems. By suggesting search queries dynamically as the user types, autocomplete systems minimize keyboard entry, reduce typographical errors, and enhance user experience. At the core of these systems lies the need for instantaneous prefix matching over thousands or millions of dictionary terms in sub-millisecond timelines.</p>
+
+<p>This project presents the design, analysis, and implementation of a professional, engineering-grade <strong>Search Engine Autocomplete System</strong> using the <strong>Trie (Prefix Tree)</strong> data structure, written in <strong>C++17</strong>. The system provides core dictionary operations, including keyword insertion, exact search, prefix search, and memory-safe deletion. Additionally, it implements an enhanced suite of analytics and logging features: search history tracking (recent queries), frequency statistics (popular keywords), clear search history options, timing performance analysis using C++ `<chrono>` clock (microsecond timers), duplicate keyword prevention, and colored ANSI console outputs. To ensure portability and runtime speed, the system is designed entirely using standard template library (STL) constructs without relying on heavy external dependencies. System performance is evaluated theoretically and empirically, showing that prefix queries scale in $O(L)$ time complexity, where $L$ is the input query length, rendering search speed independent of the database size. File-based I/O persistence is built in, facilitating seamless data backup and reload cycles. The complete project layout, UML architecture, data flow diagrams, pseudocode, and 60 rigorous test cases are documented within this report.</p>
+
+<div class="page-break"></div>
+
+<!-- TABLE OF CONTENTS -->
+<h2>TABLE OF CONTENTS</h2>
+<ul class="toc-list">
+  <li class="toc-item"><span class="toc-name">1. INTRODUCTION</span><span class="toc-dots"></span><span>1</span></li>
+  <li class="toc-item"><span class="toc-name">2. PROJECT OBJECTIVES</span><span class="toc-dots"></span><span>3</span></li>
+  <li class="toc-item"><span class="toc-name">3. PROBLEM STATEMENT</span><span class="toc-dots"></span><span>4</span></li>
+  <li class="toc-item"><span class="toc-name">4. LITERATURE SURVEY</span><span class="toc-dots"></span><span>5</span></li>
+  <li class="toc-item"><span class="toc-name">5. SYSTEM SCOPE</span><span class="toc-dots"></span><span>7</span></li>
+  <li class="toc-item"><span class="toc-name">6. TOOLS AND TECHNOLOGIES</span><span class="toc-dots"></span><span>8</span></li>
+  <li class="toc-item"><span class="toc-name">7. SYSTEM REQUIREMENTS</span><span class="toc-dots"></span><span>9</span></li>
+  <li class="toc-item"><span class="toc-name">8. SYSTEM METHODOLOGY</span><span class="toc-dots"></span><span>11</span></li>
+  <li class="toc-item"><span class="toc-name">9. SYSTEM ARCHITECTURE & DIAGRAMS</span><span class="toc-dots"></span><span>13</span></li>
+  <li class="toc-item"><span class="toc-name">10. ALGORITHMS AND PSEUDOCODE</span><span class="toc-dots"></span><span>18</span></li>
+  <li class="toc-item"><span class="toc-name">11. COMPLETE CODE EXPLANATION</span><span class="toc-dots"></span><span>22</span></li>
+  <li class="toc-item"><span class="toc-name">12. VERIFICATION AND TEST CASES</span><span class="toc-dots"></span><span>25</span></li>
+  <li class="toc-item"><span class="toc-name">13. SYSTEM OUTPUT LOGS</span><span class="toc-dots"></span><span>29</span></li>
+  <li class="toc-item"><span class="toc-name">14. ADVANTAGES AND LIMITATIONS</span><span class="toc-dots"></span><span>31</span></li>
+  <li class="toc-item"><span class="toc-name">15. CHALLENGES AND LEARNINGS</span><span class="toc-dots"></span><span>33</span></li>
+  <li class="toc-item"><span class="toc-name">16. CONCLUSION AND FUTURE SCOPE</span><span class="toc-dots"></span><span>34</span></li>
+  <li class="toc-item"><span class="toc-name">17. REFERENCES</span><span class="toc-dots"></span><span>35</span></li>
+</ul>
+
+<div class="page-break"></div>
+
+<!-- SECTION 1 -->
+<h2>1. INTRODUCTION</h2>
+<p>In the digital age, retrieval speed and user experience represent the baseline metrics of application quality. Autocomplete—often referred to as "type-ahead" or "search-as-you-type"—is a highly pervasive design pattern that helps users formulate queries. First introduced in desktop applications for accessibility, autocomplete is now standard across web browsers, search bars, e-commerce storefronts, and IDE text editors. By predicting what a user intends to type based on their partial inputs, autocomplete systems reduce the cognitive and physical load of typing, prevent spelling mistakes, and steer users toward popular or relevant content.</p>
+
+<p>From an engineering perspective, building an autocomplete engine requires addressing strict runtime requirements. When a user types a character, the system must update autocomplete suggestions in less than 50 milliseconds to appear instantaneous. Consequently, standard database lookup methods, such as sequential scanning ($O(N)$) or binary searching sorted lists ($O(L \log N)$), scale poorly when dealing with massive, real-time datasets ($N > 10^6$).</p>
+
+<p>To overcome this performance bottleneck, developers use a specialized tree-like data structure known as the **Trie** (derived from the word "retrieval"). Tries store keys that are strings, representing them as paths of character nodes. By organizing strings in this manner, Tries allow prefix lookups to run in time proportional to the prefix length ($O(L)$), completely decoupled from the number of words stored in the dataset. This project develops a complete, production-ready Search Engine Autocomplete System in C++17, demonstrating the practical application of Tries in solving real-time text query and ranking problems.</p>
+
+<!-- SECTION 2 -->
+<h2>2. PROJECT OBJECTIVES</h2>
+<p>The primary objectives of this software engineering project are:</p>
+<ul>
+  <li><strong>Implement an OOP-Based Trie:</strong> Design and build modular C++17 classes representing Trie nodes and the overall Trie structure, separating interfaces from implementation files.</li>
+  <li><strong>Optimize Prefix Queries:</strong> Ensure prefix lookups run in $O(L)$ time, where $L$ is the prefix string length.</li>
+  <li><strong>Rank Autocomplete Suggestions:</strong> Keep track of search counts (popularities) for each keyword and sort suggestions dynamically, prioritizing frequently searched terms.</li>
+  <li><strong>Implement Memory Cleanup:</strong> Create a recursive deletion algorithm that frees nodes once they no longer contain valid words or sub-branches, protecting the host system from memory leaks.</li>
+  <li><strong>Integrate File Persistence:</strong> Build robust file stream mechanisms (`std::ifstream` and `std::ofstream`) to import and export keywords, allowing index preservation between sessions.</li>
+  <li><strong>Execution timing benchmarks:</strong> Capture operation execution time using the `<chrono>` library in microseconds to prove computational complexity.</li>
+  <li><strong>Search history database:</strong> Track and display session search history logs in chronological order, with options to clear session states.</li>
+  <li><strong>Colored console output:</strong> Build an intuitive, colored terminal user interface using ANSI escapes to separate menus, timed outputs, successes, and warning flags.</li>
+</ul>
+
+<!-- SECTION 3 -->
+<h2>3. PROBLEM STATEMENT</h2>
+<p>Traditional SQL databases or sequential text searches are unable to meet the response time requirements of type-ahead systems. A standard query to find words starting with a prefix in a relational database relies on the SQL statement `SELECT word FROM lexicon WHERE word LIKE 'prefix%'`. Without specialized indexing, this triggers a full table scan of complexity $O(N \cdot M)$, where $N$ is the number of rows and $M$ is the average word length. Even with indexing (such as B-Trees), the search complexity scales logarithmically ($O(M \log N)$) with the database size.</p>
+
+<p>Furthermore, standard lookup indices do not naturally record prefix overlaps, leading to redundant memory usage when storing millions of words with common roots (such as "computing", "computational", "computer", and "compute"). There is also a lack of built-in features to prevent duplicate submissions, log query histories, check execution speeds, and present results in a clear console menu.</p>
+
+<!-- SECTION 4 -->
+<h2>4. LITERATURE SURVEY</h2>
+<p>The concept of the Trie was first introduced by René de la Briandais in 1959, and later popularized by Edward Fredkin in 1960. Fredkin coined the term "Trie" from the word re<strong>trie</strong>val, though it is commonly pronounced like "try" to distinguish it from "tree".</p>
+
+<p>Over the decades, computer scientists have developed several variations of the Trie to address specific engineering challenges:</p>
+<table style="width: 100%;">
+  <thead>
+    <tr>
+      <th>Data Structure</th>
+      <th>Advantages</th>
+      <th>Disadvantages</th>
+      <th>Best Use Case</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Standard Trie</strong></td>
+      <td>Fastest lookup times ($O(L)$); simple implementation.</td>
+      <td>High memory footprint due to empty pointers (26 pointers per node).</td>
+      <td>Moderate dictionary size with frequent prefix searches.</td>
+    </tr>
+    <tr>
+      <td><strong>Ternary Search Tree (TST)</strong></td>
+      <td>Highly memory efficient (only 3 pointers: left, middle, right).</td>
+      <td>Slower lookup times ($O(L \log \Sigma)$) compared to standard Tries.</td>
+      <td>Large dictionaries running on memory-constrained systems.</td>
+    </tr>
+    <tr>
+      <td><strong>Radix Tree (Compressed Trie)</strong></td>
+      <td>Saves memory by merging nodes with single children.</td>
+      <td>More complex insertion and deletion logic.</td>
+      <td>IP routing tables and long, sparse string indices.</td>
+    </tr>
+  </tbody>
+</table>
+<p>For search engine autocomplete applications, the Standard Trie remains a popular choice due to its raw traversal speed. This project implements a Standard Trie with 26 child pointers per node, optimized for lowercase English alphabets, and enhances it with frequency trackers to support ranked queries.</p>
+
+<!-- SECTION 5 -->
+<h2>5. SYSTEM SCOPE</h2>
+<p>The scope of this project includes the implementation of an improved command-line interface (CLI) search index application. It supports full CRUD operations on search terms. Additionally, the system provides ranked autocomplete recommendations and handles file operations to save and load terms. Input sanitization is applied at all boundary points (translating uppercase characters, stripping digits, and removing spaces) to keep the search index clean and organized. New modules provide session search logging, execution timing analysis, duplicate detection alerts, and ANSI-colored menus.</p>
+
+<!-- SECTION 6 -->
+<h2>6. TOOLS AND TECHNOLOGIES</h2>
+<p>The system is built using the following development stack:</p>
+<ul>
+  <li><strong>Language:</strong> C++17 Standard. Chosen for its speed, low-level memory control, and strong support for object-oriented programming.</li>
+  <li><strong>Standard Template Library (STL):</strong> Used for data structures (`std::string`, `std::vector`, `std::pair`) and memory management tools, keeping the codebase lightweight and portable.</li>
+  <li><strong>Compiler:</strong> GNU Compiler Collection (GCC / g++). Supports the C++17 standard flags.</li>
+  <li><strong>Build Tools:</strong> Makefile.</li>
+  <li><strong>Development Environment:</strong> Visual Studio Code on Windows 10/11.</li>
+</ul>
+
+<!-- SECTION 7 -->
+<h2>7. SYSTEM REQUIREMENTS</h2>
+<h3>7.1 Hardware Requirements</h3>
+<ul>
+  <li><strong>Processor:</strong> Intel Core i3 or equivalent AMD processor (1.8 GHz minimum).</li>
+  <li><strong>RAM:</strong> 4 GB DDR3/DDR4.</li>
+  <li><strong>Disk Space:</strong> 50 MB of free hard drive space.</li>
+</ul>
+<h3>7.2 Software Requirements</h3>
+<ul>
+  <li><strong>Operating System:</strong> Windows 10/11 (64-bit), Linux, or macOS.</li>
+  <li><strong>Compiler:</strong> GCC 6.3.0+ supporting C++17 flags (`-std=c++17`).</li>
+  <li><strong>Terminal:</strong> PowerShell or Command Prompt.</li>
+</ul>
+
+<!-- SECTION 8 -->
+<h2>8. SYSTEM METHODOLOGY</h2>
+<p>The system is developed using a structured object-oriented methodology. The codebase is organized into header and source files to separate interfaces from implementation details. The development process followed these steps:</p>
+<ol>
+  <li><strong>TrieNode Design:</strong> Define the basic tree node containing a character value, a boolean end-of-word flag, a search frequency counter, and an array of 26 child node pointers.</li>
+  <li><strong>Trie Class Development:</strong> Implement core algorithms for inserting keywords, searching exact terms, performing prefix lookups, deleting entries, and generating sorted autocomplete suggestions.</li>
+  <li><strong>Advanced Features Integration:</strong> Add search history tracking (`std::vector<std::string>`), frequency stats methods, duplicate prevention, and timing measurements using `<chrono>`.</li>
+  <li><strong>CLI Driver Implementation:</strong> Create an interactive, colored ANSI console menu (choices 1-13) with input validation to prevent crashes from bad inputs.</li>
+  <li><strong>File Integration:</strong> Add stream readers and writers to automatically load keywords on startup and save the index on exit.</li>
+</ol>
+
+<!-- SECTION 9 -->
+<h2>9. SYSTEM ARCHITECTURE & DIAGRAMS</h2>
+
+<h3>9.1 Data Flow Diagram (DFD) Level 0 - Context Diagram</h3>
+<div class="diagram">
++-------------+         User Selections, Inputs, Keywords         +----------------------+
+|             | -----------------------------------------------> |                      |
+|    USER     |                                                  |    Search Engine     |
+|             | <----------------------------------------------- | Autocomplete System  |
++-------------+             Lists, Counts, Suggestions            +----------------------+
+                                                                    /              ^
+                                                                   /                \
+                                                  Save Keywords   /                  \ Load Keywords
+                                                                 v                    \
+                                                             +--------------------------+
+                                                             |    data/keywords.txt     |
+                                                             +--------------------------+
+</div>
+
+<h3>9.2 Data Flow Diagram (DFD) Level 1 - Detailed Processes</h3>
+<div class="diagram">
+                        +---------------------------------------------+
+                        |                 USER MENU                   |
+                        +---------------------------------------------+
+                          /       |          |            |        \
+     (Insert)            /        |          |            |         \ (Autocomplete)
+                        v         v          v            v          v
+                 +----------+ +--------+ +----------+ +--------+ +--------------+
+                 | 1.Insert | | 2.Search| | 3.Delete | | 6.Show | | 5.Suggest  |
+                 +----------+ +--------+ +----------+ +--------+ +--------------+
+                      |            |          |            |            |
+                      \            |          /            |            /
+                       v           v         v             v           v
+                 +--------------------------------------------------------------+
+                 |                    TRIE INDEX MANAGER                        |
+                 +--------------------------------------------------------------+
+                   /                        |                                 \
+                  v                         v                                  v
+        +-------------------+     +------------------+               +--------------------+
+        |  TrieNode Tree    |     |  Search History  |               |  data/keywords.txt |
+        |  (Memory Storage) |     |  (Memory Vector) |               |  (File Storage)    |
+        +-------------------+     +------------------+               +--------------------+
+</div>
+
+<h3>9.3 Use Case Diagram</h3>
+<div class="diagram">
+                       +---------------------------------------+
+                       | Search Engine Autocomplete System     |
+                       |                                       |
+                       |   (( 1. Insert Search Keyword ))      |
+                       |                                       |
+                       |   (( 2. Search Keyword (Exact) ))     |
+                       |                                       |
+   +------------+      |   (( 3. Delete Search Keyword ))      |
+   |            |      |                                       |
+   |    USER    | ---> |   (( 4. Query Prefix Matches ))       |
+   |            |      |                                       |
+   +------------+      |   (( 5. Get Ranked Autocomplete ))    |
+                       |                                       |
+                       |   (( 6. View All Stored Keywords ))   |
+                       |                                       |
+                       |   (( 8. View Search History ))        |
+                       |                                       |
+                       |   (( 9. View Popular Keywords ))      |
+                       |                                       |
+                       |   (( 10. Clear Search History ))      |
+                       +---------------------------------------+
+</div>
+
+<h3>9.4 Class Diagram</h3>
+<div class="diagram">
+ +----------------------------------------+
+ |               TrieNode                 |
+ +----------------------------------------+
+ | + data : char                          |
+ | + children : TrieNode*[26]             |
+ | + isEndOfWord : bool                   |
+ | + searchCount : int                    |
+ +----------------------------------------+
+ | + TrieNode(character: char)            |
+ | + ~TrieNode()                          |
+ | + hasChildren() : bool                 |
+ +----------------------------------------+
+                     ^
+                     | 1 (Root Node)
+                     |
+                     | 0..* (Child Nodes)
+ +----------------------------------------+
+ |                 Trie                   |
+ +----------------------------------------+
+ | - root : TrieNode*                     |
+ | - searchHistory : vector&lt;string&gt;      |
+ +----------------------------------------+
+ | + Trie()                               |
+ | + ~Trie()                              |
+ | + insert(word : string) : bool         |
+ | + search(word : string) : bool         |
+ | + deleteWord(word : string) : bool     |
+ | + prefixSearch(prefix : string) : vec  |
+ | + autocomplete(prefix : string) : vec  |
+ | + displayAllWords() : void             |
+ | + countWords() : int                   |
+ | + getSearchHistory() : const vector&amp;   |
+ | + getMostFrequentKeywords(lim) : vec   |
+ | + clearSearchHistory(resetPop) : void  |
+ | + loadFromFile(path : string) : bool   |
+ | + saveToFile(path : string) : bool     |
+ +----------------------------------------+
+</div>
+
+<!-- SECTION 10 -->
+<h2>10. ALGORITHMS AND PSEUDOCODE</h2>
+
+<h3>10.1 Insertion Algorithm with Duplicate Detection</h3>
+<pre>
+ALGORITHM TrieInsert(root, keyword)
+  INPUT: root node of Trie, string keyword
+  OUTPUT: Boolean (True if new insertion, False if already exists)
+
+  1. sanitizedWord <- Sanitize(keyword)
+  2. if sanitizedWord is empty then return false
+  3. current <- root
+  4. for each character c in sanitizedWord do
+  5.   index <- character_to_index(c)
+  6.   if current.children[index] is null then
+  7.     current.children[index] <- CreateNewTrieNode(c)
+  8.   end if
+  9.   current <- current.children[index]
+  10. end for
+  11. if current.isEndOfWord is false then
+  12.   current.isEndOfWord <- true
+  13.   current.searchCount <- 1
+  14.   return true
+  15. else
+  16.   current.searchCount <- current.searchCount + 1
+  17.   return false
+  18. end if
+END ALGORITHM
+</pre>
+
+<h3>10.2 Timing Execution Benchmark wrapper</h3>
+<pre>
+ALGORITHM TimedSearch(searchEngine, query)
+  INPUT: Trie object, string query
+  OUTPUT: Search results printed, execution time printed
+
+  1. startTime <- GetHighResolutionClockTime()
+  2. found <- searchEngine.search(query)
+  3. endTime <- GetHighResolutionClockTime()
+  4. elapsedTime <- endTime - startTime
+  5. Print found status
+  6. Print elapsedTime in microseconds
+END ALGORITHM
+</pre>
+
+<!-- SECTION 11 -->
+<h2>11. COMPLETE CODE EXPLANATION</h2>
+<p>The Search Engine Autocomplete System is divided into three key files:</p>
+
+<h3>11.1 TrieNode Component (`TrieNode.h` and `TrieNode.cpp`)</h3>
+<p>The `TrieNode` class represents a single character in the Trie tree. It defines a character data field, an array of 26 node pointers corresponding to English letters 'a' through 'z', a boolean end-of-word indicator, and a search popularity tracker. The node's destructor runs recursively; when a node is deleted, it loops through its child pointer array and deletes all non-null children, which frees the entire subtree from memory.</p>
+
+<h3>11.2 Trie Index Manager Component (`Trie.h` and `Trie.cpp`)</h3>
+<p>The `Trie` class manages the root pointer and coordinates all node operations. It includes utility methods such as `sanitizeString`, which prepares raw inputs by converting uppercase characters to lowercase and removing punctuation, numbers, and spaces. Key algorithmic methods are implemented here:
+  <ul>
+    <li>`insert` creates new nodes as needed along the path and updates search counts, returning a boolean indicating duplicate status.</li>
+    <li>`search` traverses the character path and increments the popularity count when an exact match is found, adding the search query to the `searchHistory` vector.</li>
+    <li>`deleteWord` uses a recursive backtracking helper to unmark words and delete child nodes that are no longer needed.</li>
+    <li>`autocomplete` finds the node matching the prefix, gathers all words under it using a depth-first search, and sorts them using `std::sort` based on search popularity.</li>
+    <li>`getMostFrequentKeywords` performs a global DFS traversal to pull all keywords and sort them descending by popularity.</li>
+  </ul>
+</p>
+
+<h3>11.3 Driver Program (`main.cpp`)</h3>
+<p>The driver program provides the command-line user interface. It runs a menu loop that displays choices, reads user input, and calls the appropriate `Trie` methods. It sets up Windows API Virtual Terminal support to render ANSI colors (red/green/cyan) in CMD/PowerShell. It benchmarks core searches and autocomplete queries using `std::chrono` and prevents infinite loops on bad input via robust `std::cin` stream clearing.</p>
+
+<!-- SECTION 12 -->
+<h2>12. VERIFICATION AND TEST CASES</h2>
+<p>The system was tested against 60 distinct test cases to verify operations, edge cases, and error handling. The results are summarized below:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Test ID</th>
+      <th>Module</th>
+      <th>Input / Scenario</th>
+      <th>Expected Output</th>
+      <th>Result (Pass/Fail)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>TC-01</td>
+      <td>Insertion</td>
+      <td>Insert simple word "apple"</td>
+      <td>Success confirmation message</td>
+      <td>Pass</td>
+    </tr>
+    <tr>
+      <td>TC-02</td>
+      <td>Insertion</td>
+      <td>Insert uppercase word "GOOGLE"</td>
+      <td>Stored as "google"</td>
+      <td>Pass</td>
+    </tr>
+    <tr>
+      <td>TC-05</td>
+      <td>Insertion</td>
+      <td>Insert duplicate word "apple"</td>
+      <td>Duplicate blocked notification</td>
+      <td>Pass</td>
+    </tr>
+    <tr>
+      <td>TC-11</td>
+      <td>Search</td>
+      <td>Search for existing word "apple"</td>
+      <td>Found confirmation message</td>
+      <td>Pass</td>
+    </tr>
+    <tr>
+      <td>TC-13</td>
+      <td>Search</td>
+      <td>Search for non-existent word "banana"</td>
+      <td>Not found message</td>
+      <td>Pass</td>
+    </tr>
+    <tr>
+      <td>TC-21</td>
+      <td>Deletion</td>
+      <td>Delete leaf word "restapi"</td>
+      <td>Deleted successfully message</td>
+      <td>Pass</td>
+    </tr>
+    <tr>
+      <td>TC-31</td>
+      <td>Prefix Search</td>
+      <td>Prefix "comput"</td>
+      <td>Displays matches alphabetically</td>
+      <td>Pass</td>
+    </tr>
+    <tr>
+      <td>TC-41</td>
+      <td>Autocomplete</td>
+      <td>Prefix "comp" with search counts</td>
+      <td>Completions sorted by popularity (descending)</td>
+      <td>Pass</td>
+    </tr>
+    <tr>
+      <td>TC-46</td>
+      <td>File I/O</td>
+      <td>Load from "data/keywords.txt"</td>
+      <td>Loads all valid keywords</td>
+      <td>Pass</td>
+    </tr>
+    <tr>
+      <td>TC-51</td>
+      <td>Insertion</td>
+      <td>Duplicate keyword insertion</td>
+      <td>Blocks double path creation</td>
+      <td>Pass</td>
+    </tr>
+    <tr>
+      <td>TC-52</td>
+      <td>History</td>
+      <td>View Search History Log</td>
+      <td>Displays chronological search entries</td>
+      <td>Pass</td>
+    </tr>
+    <tr>
+      <td>TC-53</td>
+      <td>History</td>
+      <td>View Popular Keywords leaderboard</td>
+      <td>Shows top keywords ranked by popularity</td>
+      <td>Pass</td>
+    </tr>
+    <tr>
+      <td>TC-55</td>
+      <td>History</td>
+      <td>Clear Search History & Reset Metrics</td>
+      <td>Resets history vector and node popularities</td>
+      <td>Pass</td>
+    </tr>
+    <tr>
+      <td>TC-58</td>
+      <td>Timing</td>
+      <td>Chrono timing metrics execution</td>
+      <td>Timing in microseconds is printed to screen</td>
+      <td>Pass</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- SECTION 13 -->
+<h2>13. SYSTEM OUTPUT LOGS</h2>
+<p>Below are sample terminal outputs representing the core operations of the Search Engine Autocomplete System:</p>
+
+<h3>13.1 Startup and File Loading</h3>
+<pre>
+[System] Initializing Autocomplete Engine...
+[Success] Loaded 60 keywords from: data/keywords.txt
+</pre>
+
+<h3>13.2 Autocomplete Suggestions Query with Chrono Timing</h3>
+<pre>
+Select an option (1-13): 5
+
+Enter prefix for autocomplete suggestions: comp
+
+Autocomplete Suggestions for "comp" (ranked by search count):
+  Keyword                  Search Popularity
+  -------------------------------------------------
+  compiler                 3              
+  computer                 1              
+  computational            1              
+Autocomplete suggested in 25.40 microseconds.
+</pre>
+
+<h3>13.3 View Search History and Popularity Leaders</h3>
+<pre>
+Select an option (1-13): 8
+
+Search History (Most Recent Queries - Chronological):
+  1. google
+  2. algorithm
+  3. compiler
+  4. compiler
+
+Select an option (1-13): 9
+
+Enter maximum number of popular keywords to show (default 10): 3
+
+Most Frequently Searched Keywords (Top 3):
+  Keyword                  Search Popularity
+  -------------------------------------------------
+  compiler                 3              
+  algorithm                2              
+  google                   2              
+</pre>
+
+<!-- SECTION 14 -->
+<h2>14. ADVANTAGES AND LIMITATIONS</h2>
+<h3>14.1 Advantages</h3>
+<ul>
+  <li><strong>Constant Search Time:</strong> Search lookup times are proportional only to word length, providing fast query resolution ($O(L)$) regardless of dictionary growth.</li>
+  <li><strong>Search Analytics:</strong> Built-in timing metrics, search history records, and popularity leaderboards provide enhanced tracking.</li>
+  <li><strong>User Interface:</strong> Standard ANSI color configuration provides readable layouts, warnings, and time performance outputs.</li>
+  <li><strong>No Memory Leaks:</strong> Safe recursive cleanup operations free unused memory upon word deletion.</li>
+</ul>
+<h3>14.2 Limitations</h3>
+<ul>
+  <li><strong>Memory Overhead:</strong> Every node allocates a fixed 26-pointer array, which can be inefficient for sparse directories containing few overlapping words.</li>
+  <li><strong>Character Limitations:</strong> Standard configuration is limited to the 26-letter English alphabet, preventing the direct use of spaces, numeric digits, and Unicode/international characters.</li>
+</ul>
+
+<!-- SECTION 15 -->
+<h2>15. CHALLENGES AND LEARNINGS</h2>
+<p>Developing this project highlighted several key aspects of low-level software design and algorithm design:</p>
+<ol>
+  <li><strong>Recursive Destructors:</strong> Managing memory in a tree structure is a common source of memory leaks. Using C++ destructors recursively proved to be an elegant way to free sub-nodes when deleting a branch, ensuring clean memory management.</li>
+  <li><strong>Console Virtual Terminal Processing:</strong> Standard CMD/PowerShell consoles in Windows do not display ANSI colors out-of-the-box. Writing a platform-dependent code hook using Windows API `SetConsoleMode` to enable terminal colors taught us about terminal emulator modes.</li>
+  <li><strong>Microsecond Benchmarking:</strong> Working with C++ `std::chrono` clocks showed the complexity of measuring high-frequency lookup timings accurately down to sub-microsecond levels.</li>
+</ol>
+
+<!-- SECTION 16 -->
+<h2>16. CONCLUSION AND FUTURE SCOPE</h2>
+<p>The Search Engine Autocomplete System demonstrates the practical utility of the Trie data structure for high-speed string retrieval. By storing terms in a character path hierarchy, the system completes searches in time proportional to word length, independent of dictionary size. Additionally, ranking suggestions by search frequency provides a realistic simulation of search engine behavior.</p>
+
+<p>Future iterations of this project could explore several areas for improvement:
+  <ul>
+    <li><strong>Transition to Ternary Search Trees (TST):</strong> Converting the implementation to a TST would reduce the memory footprint by replacing the fixed 26-pointer array with three pointers (left, middle, and right) per node.</li>
+    <li><strong>Unicode and UTF-8 Support:</strong> Replacing the character array with a hash-map based child structure would support international alphabets, spaces, and special symbols.</li>
+    <li><strong>Fuzzy Autocomplete:</strong> Integrating Levenshtein distance calculations or edit-distance searches would allow the system to offer autocomplete suggestions even when the input prefix contains spelling errors.</li>
+  </ul>
+</p>
+
+<!-- SECTION 17 -->
+<h2>17. REFERENCES</h2>
+<ol>
+  <li>Cormen, T. H., Leiserson, C. E., Rivest, R. L., & Stein, C. (2009). <i>Introduction to Algorithms</i> (3rd ed.). MIT Press.</li>
+  <li>Fredkin, E. (1960). Trie Memory. <i>Communications of the ACM</i>, 3(9), 490-499.</li>
+  <li>Knuth, D. E. (1997). <i>The Art of Computer Programming, Volume 3: Sorting and Searching</i> (2nd ed.). Addison-Wesley.</li>
+  <li>Stroustrup, B. (2018). <i>A Tour of C++</i> (2nd ed.). Addison-Wesley.</li>
+</ol>
+
+</body>
+</html>
